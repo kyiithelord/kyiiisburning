@@ -1,18 +1,4 @@
 /** @type {import('tailwindcss').Config} */
-
-import tailwindScrollbar from 'tailwind-scrollbar';
-
 export default {
-  content: [
-    "./index.html",
-    "./src/**/*.{js,ts,jsx,tsx}",
-  ],
-  theme: {
-    extend: {
-      fontFamily:{
-        'san':['Roboto','san-serif']
-      }
-    },
-  },
-  plugins: [tailwindScrollbar],
+  content: ['./index.html', './src/**/*.{js,jsx,ts,tsx}'],
 }

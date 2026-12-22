@@ -1,126 +1,45 @@
-/**
- *  @copyright 2024 kyiithelord
- *  @license Apache-2.0
- */
+import SkillCart from './SkillCart'
 
+const groups = [
+  {
+    label: 'Design & frontend',
+    skills: [
+      ['Figma', 'figa.jpg'], ['CSS', 'css.jpg'], ['JavaScript', 'js.jpg'],
+      ['React', 'react.jpg'], ['Tailwind CSS', 'tailwind.jpg'], ['Three.js', '3js.jpg'],
+    ],
+  },
+  {
+    label: 'Backend & data',
+    skills: [
+      ['Python', 'python.jpg'], ['Node.js', 'njs.jpg'], ['Laravel', 'laravel.jpg'],
+      ['GraphQL', 'graphql.jpg'], ['PostgreSQL', 'postgresql.jpg'], ['Supabase', 'supabase.jpg'],
+    ],
+  },
+  {
+    label: 'Platforms & infrastructure',
+    skills: [
+      ['Odoo', 'odoo.jpg'], ['Owl', 'owl.jpg'], ['Docker', 'docker.jpg'],
+      ['Cloud servers', 'cloudServer.jpg'],
+    ],
+  },
+]
 
-import React from 'react'
-import SkillCart from './SkillCart';
-
-const skillItem = [
-  {
-    imgSrc: './img/figa.jpg',
-    label: 'Figma',
-    desc: 'Design tool'
-  },
-  {
-    imgSrc: './img/css.jpg',
-    label: 'CSS',
-    desc: 'User Interface'
-  },
-  {
-    imgSrc: './img/js.jpg',
-    label: 'JavaScript',
-    desc: 'Interaction'
-  },
-  {
-    imgSrc: './img/python.jpg',
-    label: 'Python',
-    desc: 'Backend Development'
-  },
-  {
-    imgSrc: './img/postgresql.jpg',
-    label: 'PostgreSQL',
-    desc: 'Database'
-  },
-  {
-    imgSrc: './img/njs.jpg',
-    label: 'NodeJS',
-    desc: 'Web Server'
-  },
-  {
-    imgSrc: './img/cloudServer.jpg',
-    label: 'Cloud Server',
-    desc: 'Database'
-  },
-  {
-    imgSrc: './img/graphql.jpg',
-    label: 'GraphQL',
-    desc: 'API Query Language'
-  },
-  {
-    imgSrc: './img/react.jpg',
-    label: 'React',
-    desc: 'Framework'
-  },
-  {
-    imgSrc: './img/laravel.jpg',
-    label: 'Laravel',
-    desc: 'Framework'
-  },
-  {
-    imgSrc: './img/tailwind.jpg',
-    label: 'TailwindCSS',
-    desc: 'User Interface'
-  },
-  {
-    imgSrc: './img/3js.jpg',
-    label: 'Three JS',
-    desc: 'JavaScript 3D graphics library'
-  },
-  {
-    imgSrc: './img/odoo.jpg',
-    label: 'Odoo',
-    desc: 'Business ERP Platform'
-  },
-  {
-    imgSrc: './img/owl.jpg',
-    label: 'OWL Js',
-    desc: 'Reactive UI Framework'
-  },
-  {
-    imgSrc: './img/docker.jpg',
-    label: 'Docker',
-    desc: 'Containerization'
-  },
-  {
-    imgSrc: './img/supabase.jpg',
-    label: 'Supabase',
-    desc: 'Backend Platform'
-  }
-];
-
-const Skills = () => {
+export default function Skills() {
   return (
-    <section className="">
-      <div className="container">
-        <h2 className="headline-2 reveal-up">
-            Essential Tools I use
-        </h2>
-        <p className="text-zinc-400 mt-3 mb-8">
-            {/* Unleash the full potential of modern web development with the cutting-edge tools and technologies I rely on to deliver fast, responsive, and visually stunning websites. From dynamic interfaces to seamless backend integration, each project is crafted to perform at the highest level. */}
-            Harness the power of modern web development with advanced tools and technologies to create fast, responsive, and visually compelling websites. Every project is meticulously designed to combine dynamic interfaces with seamless backend integration, ensuring optimal performance and a superior user experience.
-        </p>
-        <div className="grid gap-3 grid-cols-[repeat(auto-fill,_minmax(250px,_1fr))]">
-          {
-            skillItem.map(({imgSrc,label,desc},key)=>
-              (
-                <SkillCart
-                    key={key}
-                    imgSrc={imgSrc}
-                    label={label}
-                    desc={desc}
-                    classes='reveal-up'
-
-                />
-              )
-            )
-          }
-        </div>
-        
+    <section id="skills" className="shell section skills" aria-labelledby="skills-title" tabIndex={-1}>
+      <div className="section-heading">
+        <h2 id="skills-title">My toolkit</h2>
+      </div>
+      <div className="skill-groups">
+        {groups.map(({ label, skills }) => (
+          <div className="skill-group" key={label}>
+            <h3>{label}</h3>
+            <ul className="skill-list">
+              {skills.map(([name, image]) => <SkillCart key={name} name={name} image={image} />)}
+            </ul>
+          </div>
+        ))}
       </div>
     </section>
   )
 }
-
-export default Skills
