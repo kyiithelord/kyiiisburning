@@ -1,96 +1,68 @@
-/**
- *  @copyright 2024 kyiithelord
- *  @license Apache-2.0
- */
+import { useEffect, useState } from 'react'
+import PropTypes from 'prop-types'
 
-import React, { useEffect, useRef, useCallback } from 'react';
-import PropTypes from 'prop-types';
+const navigation = [
+  { id: 'home', label: 'Home' },
+  { id: 'work', label: 'Work' },
+  { id: 'services', label: 'Services' },
+  { id: 'about', label: 'About' },
+  { id: 'skills', label: 'Skills' },
+  { id: 'contact', label: 'Let’s talk' },
+]
 
-const Navbar = ({ navOpen }) => {
-  const lastActiveLink = useRef(null);
-  const activeBox = useRef(null);
-
-  const initActiveBox = () => {
-    if (lastActiveLink.current && activeBox.current) {
-      activeBox.current.style.top = lastActiveLink.current.offsetTop + 'px';
-      activeBox.current.style.left = lastActiveLink.current.offsetLeft + 'px';
-      activeBox.current.style.width = lastActiveLink.current.offsetWidth + 'px';
-      activeBox.current.style.height = lastActiveLink.current.offsetHeight + 'px';
-    }
-  };
-
-  const activeCurrentLink = useCallback((event) => {
-    lastActiveLink.current?.classList.remove('active');
-    event.target.classList.add('active');
-    lastActiveLink.current = event.target;
-
-    const { offsetTop, offsetLeft, offsetWidth, offsetHeight } = event.target;
-
-    requestAnimationFrame(() => {
-      if (activeBox.current) {
-        activeBox.current.style.top = `${offsetTop}px`;
-        activeBox.current.style.left = `${offsetLeft}px`;
-        activeBox.current.style.width = `${offsetWidth}px`;
-        activeBox.current.style.height = `${offsetHeight}px`;
-      }
-    });
-  }, []);
+export default function Navbar({ navOpen, onNavigate }) {
+  const [active, setActive] = useState('home')
 
   useEffect(() => {
-    const firstNavItem = document.querySelector('.nav-link.active');
-    if (firstNavItem) {
-      lastActiveLink.current = firstNavItem;
-      initActiveBox();
+    const sections = navigation.map(({ id }) => document.getElementById(id))
+    const header = document.querySelector('.site-header')
+    let frame = 0
+
+    const update = () => {
+      frame = 0
+      const readingLine = header.offsetHeight + 32
+      const lastReached = sections.findLast((section) => section.getBoundingClientRect().top <= readingLine)
+      const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4
+      setActive(atBottom ? 'contact' : lastReached?.id ?? 'home')
     }
 
-    const handleResize = () => initActiveBox();
+    const scheduleUpdate = () => {
+      if (!frame) frame = window.requestAnimationFrame(update)
+    }
 
-    const handleScrollHighlight = (e) => {
-      const sectionId = e.detail;
-      const targetLink = document.querySelector(`.nav-link[href="#${sectionId}"]`);
-      if (targetLink) {
-        activeCurrentLink({ target: targetLink });
-      }
-    };
-
-    window.addEventListener('resize', handleResize);
-    window.addEventListener('sectionChange', handleScrollHighlight);
+    update()
+    window.addEventListener('scroll', scheduleUpdate, { passive: true })
+    window.addEventListener('resize', scheduleUpdate)
+    const resizeObserver = new ResizeObserver(scheduleUpdate)
+    resizeObserver.observe(document.querySelector('main'))
 
     return () => {
-      window.removeEventListener('resize', handleResize);
-      window.removeEventListener('sectionChange', handleScrollHighlight);
-    };
-  }, [activeCurrentLink]);
-
-  const navItems = [
-    { label: 'Home', link: '#home', className: 'nav-link active' },
-    { label: 'About', link: '#about', className: 'nav-link' },
-    { label: 'Skills', link: '#skills', className: 'nav-link' },
-    { label: 'Work', link: '#work', className: 'nav-link' },
-    { label: 'Services', link: '#services', className: 'nav-link' },
-    { label: 'Contact', link: '#contact', className: 'nav-link md:hidden' },
-  ];
+      window.removeEventListener('scroll', scheduleUpdate)
+      window.removeEventListener('resize', scheduleUpdate)
+      resizeObserver.disconnect()
+      window.cancelAnimationFrame(frame)
+    }
+  }, [])
 
   return (
-    <nav className={`navbar ${navOpen ? 'active' : ''}`}>
-      {navItems.map(({ label, link, className }, key) => (
+    <nav className="primary-nav" id="primary-navigation" aria-label="Main navigation" data-open={navOpen}>
+      {navigation.map(({ id, label }) => (
         <a
-          href={link}
-          key={key}
-          ref={key === 0 ? lastActiveLink : null}
-          className={className}
-          onClick={activeCurrentLink}
+          key={id}
+          href={`#${id}`}
+          className={id === 'contact' ? 'nav-contact' : 'nav-link'}
+          aria-current={active === id ? 'location' : undefined}
+          onClick={onNavigate}
         >
           {label}
+          {id === 'contact' && <span className="arrow" aria-hidden="true">↗</span>}
         </a>
       ))}
-      <div className="active-box" ref={activeBox}></div>
     </nav>
-  );
-};
+  )
+}
 
 Navbar.propTypes = {
   navOpen: PropTypes.bool.isRequired,
-};
-
-export default Navbar;
+  onNavigate: PropTypes.func.isRequired,
+}

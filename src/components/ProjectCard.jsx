@@ -1,58 +1,33 @@
-/**
- *  @copyright 2024 kyiithelord
- *  @license Apache-2.0
- */
-
-import React from 'react'
 import PropTypes from 'prop-types'
 
-const ProjectCard = ({
-    imgSrc,
-    title,
-    tags,
-    projectLink,
-    classes
-}) => {
+export default function ProjectCard({ imgSrc, title, category, thumbnailPosition, onPreview }) {
   return (
-        <div className={'relative p-4 rounded-2xl bg-zinc-800 hover:bg-zinc-700/50 active:bg-zinc-700/60 ring-1 ring-inset ring-zinc-50/5 transition-colors ' + classes}>
-            <figure className="img-box  aspect-square rounded-lg mb-4">
-                <img src={imgSrc} alt={title} loading='lazy' className='img-cover' />
-
-            </figure>
-
-            <div className="flex  items-center justify-between gap-4">
-                <div>
-                    <h3 className='title-1 mb-3 '>
-                        {title}
-                    </h3>
-
-                    <div className=" flex flex-wrap items-center gap-2  ">
-                        {tags.map((label,key)=>(
-                            <span key={key} className='h-8 text-sm text-zinc-400 bg-zinc-50/5 grid items-center px-3 rounded-lg' >
-                                    {label}
-                            </span>
-                        ))}
-                    </div>
-                </div>
-
-                <div className="w-11 h-11 rounded-lg grid place-items-center bg-sky-400 text-zinc-950 shrink-0">
-                    <span className="material-symbols-rounded" aria-hidden='true' >
-                        arrow_outward
-                    </span>
-                </div>
-            </div>
-
-            <a href={projectLink} target='_blank' rel="noopener noreferrer" className='absolute inset-0 '></a>
+    <article className="project-card">
+      <div className="project-image">
+        <img src={imgSrc} alt="" loading="lazy" decoding="async" style={{ objectPosition: thumbnailPosition }} />
+      </div>
+      <div className="project-details">
+        <div>
+          <p className="eyebrow">{category === 'Websites' ? 'Website' : category}</p>
+          <h3>{title}</h3>
         </div>
+        <span className="project-expand" aria-hidden="true">+</span>
+      </div>
+      <button
+        className="project-preview-trigger"
+        type="button"
+        aria-haspopup="dialog"
+        aria-label={`Preview ${title}`}
+        onClick={onPreview}
+      />
+    </article>
   )
 }
 
 ProjectCard.propTypes = {
-    imgSrc: PropTypes.string.isRequired,
-    title: PropTypes.string.isRequired,
-    tags: PropTypes.array.isRequired,
-    projectLink: PropTypes.string,
-    classes: PropTypes.string
-
+  imgSrc: PropTypes.string.isRequired,
+  title: PropTypes.string.isRequired,
+  category: PropTypes.string.isRequired,
+  thumbnailPosition: PropTypes.string,
+  onPreview: PropTypes.func.isRequired,
 }
-export default ProjectCard
