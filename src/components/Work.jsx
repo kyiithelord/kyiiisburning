@@ -49,13 +49,91 @@ export default function Work() {
                 {project.stack.map((technology) => <li key={technology}>{technology}</li>)}
               </ul>
             </div>
-            <div className="case-media">
-              {project.video ? (
-                <CaseVideo src={project.video} poster={project.image} label={`${project.title} demo`} />
-              ) : (
-                <img src={project.image} alt={project.imageAlt} loading="lazy" decoding="async" />
-              )}
-            </div>
+            {project.id === 'typencil' ? (
+              /* Leon Lin cinetic-style film grid (.more): tall 9/16 + wide 16/9,
+                 equal-height frames, caption under each — on this site's paper bg */
+              <div className="film-grid">
+                <figure className="film film--tall">
+                  <div className="film-frame film-frame--tall">
+                    <div className="typing-mock" aria-hidden="true">
+                      <p className="typing-mock-eyebrow">Progress is practice, repeated.</p>
+                      <div className="typing-keys">
+                        <span>Q</span><span>W</span><span>E</span><span>R</span><span>T</span><span>Y</span>
+                        <span className="typing-key--accent">↗</span>
+                      </div>
+                      <div className="typing-line">
+                        <p>the quick brown fox</p>
+                        <p>jumps over the lazy dog<span className="typing-caret" /></p>
+                      </div>
+                      <div className="typing-bars">
+                        {Array.from({ length: 14 }, (_, i) => <span key={i} />)}
+                      </div>
+                      <div className="typing-mock-foot">
+                        <span>Find your flow</span><span>01 / 03</span>
+                      </div>
+                    </div>
+                  </div>
+                  <figcaption>
+                    <span className="film-name">Practice loop</span>
+                    <span className="film-note">Timed tests with live speed &amp; accuracy</span>
+                  </figcaption>
+                </figure>
+                <figure className="film film--wide">
+                  <div className="film-frame film-frame--wide">
+                    {/* Animated Typencil hero (motion from code, like Leon's films) — stands in for a demo video */}
+                    <div className="wide-mock" aria-hidden="true">
+                      <div className="wide-mock-nav">
+                        <span className="wide-logo"><i>T</i>Typencil</span>
+                        <div className="wide-mock-links">
+                          <span>Practice</span><span>Typing lessons</span><span>Typing games</span><span>Daily challenge</span><span>My progress</span><span>Typing guides</span><span>About</span><span>Sign in</span>
+                        </div>
+                      </div>
+                      <div className="wide-mock-body">
+                        <div className="wide-mock-copy">
+                          <p className="wide-eyebrow"><i />The personal progress lab</p>
+                          <h3 className="wide-headline">
+                            <span>Build a better</span>
+                            <span className="wide-headline-accent">typing rhythm.<i className="wide-caret" /></span>
+                          </h3>
+                          <p className="wide-sub">Measure your speed, sharpen your accuracy, and make every keystroke count.</p>
+                          <div className="wide-cta">
+                            <span className="wide-btn">Start a free test <span>↗</span></span>
+                            <span className="wide-link">Explore lessons →</span>
+                          </div>
+                          <div className="wide-workspace-block">
+                            <p className="wide-eyebrow"><i />Your workspace / 01</p>
+                            <p className="wide-workspace">Put your fingers<br />to work.</p>
+                          </div>
+                        </div>
+                        <div className="wide-graph">
+                          <p className="wide-graph-eyebrow">Progress is practice, repeated.</p>
+                          <div className="wide-keys">
+                            <span>Q</span><span>W</span><span>E</span><span>R</span><span>T</span><span>Y</span>
+                            <span className="wide-key--accent">↗</span>
+                          </div>
+                          <div className="typing-bars wide-bars">
+                            {Array.from({ length: 14 }, (_, i) => <span key={i} />)}
+                          </div>
+                          <div className="wide-graph-foot"><span>Find your flow</span><span>01 / 03</span></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <figcaption>
+                    <span className="film-name">{project.title}</span>
+                    <span className="film-note">The workspace — lessons, games &amp; daily challenge</span>
+                  </figcaption>
+                </figure>
+              </div>
+            ) : (
+              <div className="case-media">
+                {project.video ? (
+                  <CaseVideo src={project.video} poster={project.image} label={`${project.title} demo`} />
+                ) : (
+                  <img src={project.image} alt={project.imageAlt} loading="lazy" decoding="async" />
+                )}
+              </div>
+            )}
           </div>
         </article>
       ))}

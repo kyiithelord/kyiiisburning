@@ -1,15 +1,53 @@
+import { useState } from 'react'
 import Button from './Button'
+import { projects } from '../projects'
+
+const reelProjects = projects.filter((project) => project.image)
 
 export default function About() {
+  const [paused, setPaused] = useState(false)
+
   return (
     <section id="about" className="section about" aria-labelledby="about-title" tabIndex={-1}>
-      <div className="shell about-layout">
-        <h2 id="about-title">About me<span>.</span></h2>
+      {/* Leon Lin demos-head pattern: huge title left, copy + black pill button right, bottom-aligned */}
+      <div className="shell about-head">
+        <h2 id="about-title" className="about-title">Demos<span>.</span></h2>
         <div className="about-copy">
-          <p className="about-lead">I’m Thet, a full-stack developer working across web interfaces, backend services, and Odoo.</p>
-          <p>I build tools for people doing real work, from store teams keeping checkout running through network outages to teachers sharing lesson PDFs over local Wi-Fi. I care about clear navigation and code that the next developer can pick up.</p>
-          <Button href="https://github.com/kyiithelord" variant="outline" newTab>Visit my GitHub</Button>
+          <Button href="#demos" newTab>Visit my Demos</Button>
         </div>
+      </div>
+
+      {/* Leon Lin demos reel: grayscale stills marquee, edge to edge, with a pause toggle */}
+      <div className="about-reel" data-paused={paused}>
+        <div className="about-reel-track">
+          {[false, true].map((hidden) => (
+            <ul className="about-reel-set" key={String(hidden)} aria-hidden={hidden || undefined}>
+              {reelProjects.map((project) => (
+                <li key={project.id}>
+                  <a
+                    className="about-still"
+                    href={project.demo ?? '#work'}
+                    target={project.demo ? '_blank' : undefined}
+                    rel={project.demo ? 'noopener noreferrer' : undefined}
+                    tabIndex={hidden ? -1 : undefined}
+                    aria-label={hidden ? undefined : `${project.title} live demo`}
+                  >
+                    <img src={project.image} alt="" loading="lazy" decoding="async" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          ))}
+        </div>
+        <button
+          className="about-reel-toggle"
+          type="button"
+          aria-pressed={paused}
+          aria-label={paused ? 'Play scrolling project previews' : 'Pause scrolling project previews'}
+          onClick={() => setPaused((value) => !value)}
+        >
+          <span className="about-reel-toggle-icon" data-paused={paused} aria-hidden="true" />
+        </button>
       </div>
     </section>
   )
