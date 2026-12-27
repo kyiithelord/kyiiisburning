@@ -2,33 +2,27 @@ import ServiceCard from './ServiceCard'
 
 const services = [
   {
-    icon: 'interface',
-    title: 'Websites & web apps',
-    description: 'Responsive business websites, storefronts, and interfaces built to load quickly and work on any screen.',
+    title: 'Web applications',
+    description: 'Responsive websites and apps with accessible interfaces, from storefronts to learning tools.',
   },
   {
-    icon: 'integration',
     title: 'Odoo & API integrations',
-    description: 'Odoo modules, backend services, and integrations that connect your tools and simplify everyday workflows.',
+    description: 'Custom Odoo modules, POS workflows, and integrations that connect business events with the tools teams use every day.',
   },
   {
-    icon: 'interactive',
-    title: 'Interactive web experiences',
-    description: 'Three.js visualizations and web interactions for products that benefit from motion or 3D.',
+    title: 'Interactive 3D',
+    description: 'Browser-based visualizations and simulations that let people explore products and technical concepts hands-on.',
   },
 ]
 
 export default function Services() {
   return (
-    <section id="services" className="services section" aria-labelledby="services-title" tabIndex={-1}>
-      <div className="shell">
-        <div className="section-heading">
-          <h2 id="services-title">How I can help</h2>
-          <p>From a new website to the systems behind it.</p>
-        </div>
-        <div className="service-grid">
-          {services.map((service) => <ServiceCard key={service.title} {...service} />)}
-        </div>
+    <section id="services" className="shell services section" aria-labelledby="services-title" tabIndex={-1}>
+      <div className="section-heading">
+        <h2 id="services-title">What I build<span>.</span></h2>
+      </div>
+      <div className="service-grid">
+        {services.map((service) => <ServiceCard key={service.title} {...service} />)}
       </div>
     </section>
   )

@@ -4,7 +4,6 @@
  */
 
 import { useEffect } from 'react'
-import Header from './components/Header'
 import Hero from './components/Hero'
 import Work from './components/Work'
 import Services from './components/Services'
@@ -22,7 +21,6 @@ export default function App() {
   return (
     <>
       <a className="skip-link" href="#main">Skip to content</a>
-      <Header />
       <main id="main" tabIndex={-1}>
         <Hero />
         <Work />

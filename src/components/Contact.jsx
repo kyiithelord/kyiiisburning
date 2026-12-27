@@ -37,9 +37,8 @@ export default function Contact() {
     <section id="contact" className="contact section" aria-labelledby="contact-title" tabIndex={-1}>
       <div className="shell contact-layout">
         <div className="contact-copy">
-          <p className="eyebrow">Get in touch</p>
-          <h2 id="contact-title">Let’s build<br /><em>something.</em></h2>
-          <p>Tell me what you’re working on, what you need, and when you’d like to get started.</p>
+          <h2 id="contact-title">Let’s talk<span>.</span></h2>
+          <p>Tell me what you’re building and where you could use a hand.</p>
           <div className="social-links">
             <a href="https://github.com/kyiithelord" target="_blank" rel="noopener noreferrer">GitHub <span className="arrow" aria-hidden="true">↗</span></a>
             <a href="https://www.linkedin.com/in/thetzkyii" target="_blank" rel="noopener noreferrer">LinkedIn <span className="arrow" aria-hidden="true">↗</span></a>
