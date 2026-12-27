@@ -19,7 +19,7 @@ export default function Demos() {
             GitHub <span className="arrow" aria-hidden="true">↗</span>
           </a>
           <a href="https://x.com/kyithelord?s=11" target="_blank" rel="noopener noreferrer">
-            <span aria-hidden="true">𝕏</span><span className="sr-only">X: </span>@kyithelord
+            <span aria-hidden="true">𝕏</span><span className="sr-only">X: @kyithelord</span>
           </a>
         </nav>
       </div>

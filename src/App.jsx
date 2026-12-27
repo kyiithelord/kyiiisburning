@@ -9,6 +9,7 @@ import Hero from './components/Hero'
 import Work from './components/Work'
 import Services from './components/Services'
 import About from './components/About'
+import ShowcaseBand from './components/ShowcaseBand'
 import Skills from './components/Skills'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
@@ -55,6 +56,7 @@ export default function App() {
       <a className="skip-link" href="#main">Skip to content</a>
       <main id="main" tabIndex={-1}>
         <Hero />
+        <ShowcaseBand />
         <Work />
         <Services />
         <About />
