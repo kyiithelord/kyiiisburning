@@ -1,61 +1,16 @@
 import { useLayoutEffect, useRef, useState } from 'react'
+import Button from './Button'
+import CaseVideo from './CaseVideo'
 import ProjectCard from './ProjectCard'
+import { featuredProjects, projects } from '../projects'
 
-const works = [
-  {
-    imgSrc: './img/discord-preview.webp',
-    title: 'Discord for Odoo',
-    category: 'Odoo',
-    description: 'Connect Odoo to Discord and send business updates straight to the channels your team uses.',
-    projectLink: 'https://apps.odoo.com/apps/modules/19.0/discord_odoo',
-  },
-  {
-    imgSrc: './img/challenge.jpg',
-    title: 'Easybank Landing Page',
-    category: 'Websites',
-    description: 'A responsive digital banking landing page built as a frontend design challenge.',
-    projectLink: 'https://challence-frontend.netlify.app/',
-    thumbnailPosition: 'center top',
-  },
-  {
-    imgSrc: './img/telegram-preview.webp',
-    title: 'Telegram Notification Center',
-    category: 'Odoo',
-    description: 'Bring Odoo notifications into Telegram so teams can keep up with activity on the go.',
-    projectLink: 'https://apps.odoo.com/apps/modules/19.0/telegram_notification',
-  },
-  {
-    imgSrc: './img/theme7.png',
-    title: 'Theme7',
-    category: 'Odoo',
-    description: 'A premium Odoo website theme with layouts for business pages and online stores.',
-    projectLink: 'https://apps.odoo.com/apps/themes/19.0/theme7',
-    thumbnailPosition: 'center 30%',
-  },
-  {
-    imgSrc: './img/ecomerce.jpg',
-    title: 'E-commerce Storefront',
-    category: 'Websites',
-    description: 'A storefront demo with product categories, ratings, and a working shopping cart.',
-    projectLink: 'https://js-cart-twframe.netlify.app/',
-  },
-  {
-    imgSrc: './img/pos.jpg',
-    title: 'Smart POS Offline Sync',
-    category: 'Odoo',
-    description: 'An offline sync module for Odoo Point of Sale that helps keep checkout moving through network interruptions.',
-    projectLink: 'https://apps.odoo.com/apps/modules/19.0/pos_offline_sync_smart',
-    thumbnailPosition: 'center 68%',
-  },
-]
-
-const filters = ['All work', 'Websites', 'Odoo']
+const filters = ['All work', 'Odoo', 'Web apps', 'Interactive 3D', 'Websites']
 
 export default function Work() {
   const [filter, setFilter] = useState(filters[0])
   const [selection, setSelection] = useState(null)
   const dialogRef = useRef(null)
-  const projects = filter === filters[0] ? works : works.filter(({ category }) => category === filter)
+  const visibleProjects = filter === filters[0] ? projects : projects.filter(({ category }) => category === filter)
   const preview = selection?.project
 
   useLayoutEffect(() => {
@@ -68,57 +23,97 @@ export default function Work() {
   }
 
   function closePreview() {
-    if (!dialogRef.current.open) selection?.trigger.focus({ preventScroll: true })
+    selection?.trigger.focus({ preventScroll: true })
+    setSelection(null)
   }
 
   return (
-    <section id="work" className="shell section work" aria-labelledby="work-title" tabIndex={-1}>
-      <div className="section-heading work-heading">
-        <h2 id="work-title">Selected work</h2>
-        <div className="filters" role="group" aria-label="Filter projects">
-          {filters.map((label) => (
-            <button key={label} type="button" aria-pressed={filter === label} onClick={() => setFilter(label)}>
-              {label}
-            </button>
-          ))}
-        </div>
+    <section id="work" className="work" aria-labelledby="work-title" tabIndex={-1}>
+      <div className="shell work-heading">
+        <h2 id="work-title" className="kicker">Selected work</h2>
+        <a href="#project-index" className="text-link">Project index <span className="arrow" aria-hidden="true">↓</span></a>
       </div>
-      <p className="sr-only" role="status">{projects.length} projects shown</p>
-      <ul className="project-grid">
-        {projects.map((project) => (
-          <li key={project.title}>
-            <ProjectCard
-              imgSrc={project.imgSrc}
-              title={project.title}
-              category={project.category}
-              thumbnailPosition={project.thumbnailPosition}
-              onPreview={(event) => openPreview(project, event)}
-            />
-          </li>
-        ))}
-      </ul>
+
+      {featuredProjects.map((project) => (
+        <article className="featured-case" data-project={project.id} key={project.id} aria-labelledby={`case-${project.id}`}>
+          <div className="shell case-layout">
+            <div className="case-copy">
+              <p className="kicker">{project.category}</p>
+              <h3 id={`case-${project.id}`}>{project.title}</h3>
+              <p className="case-description">{project.description}</p>
+              <div className="case-actions">
+                <Button href={project.demo} newTab>{project.demoLabel || 'Live demo'}</Button>
+                <Button href={project.source} variant="outline" newTab>Source code</Button>
+              </div>
+              <ul className="case-stack" aria-label="Technologies">
+                {project.stack.map((technology) => <li key={technology}>{technology}</li>)}
+              </ul>
+            </div>
+            <div className="case-media">
+              {project.video ? (
+                <CaseVideo src={project.video} poster={project.image} label={`${project.title} demo`} />
+              ) : (
+                <img src={project.image} alt={project.imageAlt} loading="lazy" decoding="async" />
+              )}
+            </div>
+          </div>
+        </article>
+      ))}
+
+      <section className="project-index section" id="project-index" aria-labelledby="project-index-title" tabIndex={-1}>
+        <div className="shell">
+          <div className="section-heading">
+            <h3 id="project-index-title">Project index</h3>
+            <a className="text-link" href="https://github.com/kyiithelord?tab=repositories" target="_blank" rel="noopener noreferrer">
+              All repositories <span className="arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+          <div className="filters" role="group" aria-label="Filter projects">
+            {filters.map((label) => (
+              <button key={label} type="button" aria-pressed={filter === label} onClick={() => setFilter(label)}>
+                {label}
+              </button>
+            ))}
+          </div>
+          <p className="sr-only" role="status">{visibleProjects.length} projects shown</p>
+          <ul className="project-list">
+            {visibleProjects.map((project) => (
+              <li key={project.id}><ProjectCard project={project} onPreview={(event) => openPreview(project, event)} /></li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       <dialog
         ref={dialogRef}
         className="project-preview"
         aria-labelledby={preview ? 'project-preview-title' : undefined}
         onClose={closePreview}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) event.currentTarget.close()
+        }}
       >
         {preview && (
-          <>
+          <div className="project-preview-content">
             <div className="project-preview-heading">
-              <h2 id="project-preview-title">{preview.title}</h2>
+              <div>
+                <p className="kicker">{preview.category}</p>
+                <h2 id="project-preview-title">{preview.title}</h2>
+              </div>
               <form method="dialog">
                 <button className="project-preview-close" type="submit" aria-label="Close preview">×</button>
               </form>
             </div>
-            <img className="project-preview-image" src={preview.imgSrc} alt={`Screenshot of ${preview.title}`} />
-            <div className="project-preview-details">
-              <p>{preview.description}</p>
-              <a className="button button--primary" href={preview.projectLink} target="_blank" rel="noopener noreferrer" aria-label="Open project (opens in a new tab)">
-                Open project <span className="arrow" aria-hidden="true">↗</span>
-              </a>
+            {preview.image && <img className="project-preview-image" src={preview.image} alt={preview.imageAlt} />}
+            <p className="project-preview-description">{preview.description}</p>
+            <ul className="project-stack" aria-label="Technologies">
+              {preview.stack.map((technology) => <li key={technology}>{technology}</li>)}
+            </ul>
+            <div className="project-preview-actions">
+              {preview.demo && <Button href={preview.demo} newTab>{preview.demoLabel || 'Live demo'}</Button>}
+              {preview.source && <Button href={preview.source} variant={preview.demo ? 'outline' : 'primary'} newTab>Source code</Button>}
             </div>
-          </>
+          </div>
         )}
       </dialog>
     </section>
