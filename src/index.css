@@ -403,79 +403,11 @@ h3 {
   aspect-ratio: 1;
 }
 
-.hero-glyph--keys {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16%;
-  aspect-ratio: 1.4;
-  padding: 10%;
-  border: 0.47cqw solid currentColor;
-  border-radius: 19%;
+.hero-glyph svg {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
-
-.hero-glyph--keys span {
-  border-radius: 23%;
-  background: currentColor;
-}
-
-.hero-glyph--keys span:last-child {
-  grid-column: 1 / -1;
-  border-radius: 999px;
-}
-
-.hero-glyph--cube span {
-  position: absolute;
-  inset: 0;
-  background: currentColor;
-}
-
-.hero-glyph--cube {
-  width: 44%;
-  transform: translateY(-16%);
-}
-
-.hero-glyph--cube span:nth-child(1) {
-  clip-path: polygon(50% 0, 95% 25%, 50% 51%, 5% 25%);
-}
-
-.hero-glyph--cube span:nth-child(2) {
-  clip-path: polygon(5% 32%, 47% 56%, 47% 100%, 5% 76%);
-}
-
-.hero-glyph--cube span:nth-child(3) {
-  opacity: 0.82;
-  clip-path: polygon(53% 56%, 95% 32%, 95% 76%, 53% 100%);
-}
-
-.hero-glyph--alert::before {
-  position: absolute;
-  inset: 15% 4% 21%;
-  border-radius: 24%;
-  background: currentColor;
-  content: '';
-}
-
-.hero-glyph--alert::after {
-  position: absolute;
-  inset: 71% 62% 7% 15%;
-  background: currentColor;
-  clip-path: polygon(0 0, 100% 0, 0 100%);
-  content: '';
-}
-
-.hero-glyph--alert span {
-  position: absolute;
-  z-index: 1;
-  top: 43%;
-  width: 10%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: #f5f5f5;
-}
-
-.hero-glyph--alert span:nth-child(1) { left: 27%; }
-.hero-glyph--alert span:nth-child(2) { left: 45%; }
-.hero-glyph--alert span:nth-child(3) { left: 63%; }
 
 .hero-laptop {
   position: absolute;
@@ -860,6 +792,105 @@ h3 {
   margin-block: 20px;
   color: var(--muted);
   font-size: clamp(1rem, 1.5vw, 1.23rem);
+}
+
+/* Showcase band — adapted from leonlin.de Taste outputs band: edge-to-edge
+   grayscale project cards that travel horizontally as you scroll (view timeline).
+   Falls back to a scrollable row, then a static grid under reduced motion. */
+.showcase-band {
+  padding-block: clamp(44px, 7vw, 96px);
+  overflow: hidden;
+  view-timeline: --showcase-band block;
+}
+
+.showcase-band-track {
+  display: flex;
+  gap: clamp(12px, 1.4vw, 24px);
+  width: max-content;
+  margin: 0;
+  padding-inline: var(--gutter);
+  list-style: none;
+}
+
+.showcase-shot {
+  flex: none;
+  width: clamp(16rem, 32vw, 32rem);
+}
+
+.showcase-shot a {
+  display: block;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.06);
+}
+
+.showcase-shot a:focus-visible {
+  outline-offset: 3px;
+}
+
+.showcase-shot img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
+  filter: grayscale(1);
+  transition: filter 450ms ease;
+}
+
+.showcase-shot a:hover img,
+.showcase-shot a:focus-visible img {
+  filter: grayscale(0);
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .showcase-band-track {
+      animation: linear both showcase-travel;
+      /* Timeline subject is the taller section, so the same travel is spread
+         over a longer scroll distance and the band drifts instead of whipping */
+      animation-timeline: --showcase-band;
+      animation-range: cover;
+    }
+
+    @keyframes showcase-travel {
+      0% { transform: translate(8vw); }
+      to { transform: translate(calc(92vw - 100%)); }
+    }
+  }
+}
+
+@supports not (animation-timeline: view()) {
+  .showcase-band {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .showcase-band {
+    overflow: visible;
+  }
+
+  .showcase-band-track {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: auto;
+    max-width: 1540px;
+    margin-inline: auto;
+    animation: none;
+  }
+
+  .showcase-shot {
+    width: auto;
+  }
+}
+
+@media (max-width: 560px) and (prefers-reduced-motion: reduce) {
+  .showcase-band-track {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 /* Project features */
@@ -2338,15 +2369,50 @@ h3 {
   font-size: 0.86rem;
 }
 
-.footer-inner a {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
+/* Floating back-to-top: icon only, appears after scrolling down a little */
+.back-to-top {
+  position: fixed;
+  right: clamp(16px, 2.5vw, 30px);
+  bottom: clamp(16px, 2.5vw, 30px);
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--paper);
+  box-shadow: 0 10px 28px rgb(0 0 0 / 0.22), inset 0 0 0 1px rgb(255 255 255 / 0.14);
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: opacity 220ms ease, transform 220ms ease, visibility 220ms, background-color 180ms ease;
 }
 
-.footer-inner a:hover {
-  text-decoration: underline;
+.back-to-top[data-visible="true"] {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+.back-to-top:hover {
+  transform: translateY(-2px);
+}
+
+.back-to-top:active {
+  transform: translateY(0) scale(0.96);
+}
+
+.back-to-top:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.back-to-top svg {
+  width: 20px;
+  height: 20px;
 }
 
 @media (max-width: 900px) {

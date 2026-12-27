@@ -82,7 +82,7 @@ export default function Hero() {
             <div className="hero-actions">
               <Button href="#contact" arrow="↓">Get in touch</Button>
               <a className="button hero-x-link" href="https://x.com/kyithelord?s=11" target="_blank" rel="noopener noreferrer">
-                <span aria-hidden="true">𝕏</span><span className="sr-only">X: </span>@kyithelord
+                <span aria-hidden="true">𝕏</span><span className="sr-only">X: @kyithelord</span>
               </a>
             </div>
           </div>
@@ -98,13 +98,31 @@ export default function Hero() {
               </div>
             ))}
             <div className="hero-tile hero-tile--web">
-              <div className="hero-glyph hero-glyph--keys"><span /><span /><span /><span /></div>
+              <div className="hero-glyph">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <polyline points="16 18 22 12 16 6" />
+                  <polyline points="8 6 2 12 8 18" />
+                  <line x1="14" y1="4" x2="10" y2="20" />
+                </svg>
+              </div>
             </div>
             <div className="hero-tile hero-tile--interactive">
-              <div className="hero-glyph hero-glyph--cube"><span /><span /><span /></div>
+              <div className="hero-glyph">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <polyline points="4 17 10 11 4 5" />
+                  <line x1="12" y1="19" x2="20" y2="19" />
+                </svg>
+              </div>
             </div>
             <div className="hero-tile hero-tile--integrations">
-              <div className="hero-glyph hero-glyph--alert"><span /><span /><span /></div>
+              <div className="hero-glyph">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <line x1="6" y1="3" x2="6" y2="15" />
+                  <circle cx="18" cy="6" r="3" />
+                  <circle cx="6" cy="18" r="3" />
+                  <path d="M18 9a9 9 0 0 1-9 9" />
+                </svg>
+              </div>
             </div>
             <LaptopMockup />
           </div>
