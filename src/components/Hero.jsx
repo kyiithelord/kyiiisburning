@@ -1,7 +1,31 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Button from './Button'
 import LaptopMockup from './LaptopMockup'
 import { featuredProjects } from '../projects'
+
+const yangonTime = new Intl.DateTimeFormat('en-GB', {
+  timeZone: 'Asia/Yangon',
+  hour: '2-digit',
+  minute: '2-digit',
+  second: '2-digit',
+  hour12: false,
+})
+
+function YangonClock() {
+  const [now, setNow] = useState(() => new Date())
+
+  useEffect(() => {
+    const timer = window.setInterval(() => setNow(new Date()), 1000)
+    return () => window.clearInterval(timer)
+  }, [])
+
+  return (
+    <p className="hero-clock" aria-label="Current time in Yangon, Myanmar">
+      <span aria-hidden="true">Yangon</span>
+      <time dateTime={now.toISOString()}>{yangonTime.format(now)}</time>
+    </p>
+  )
+}
 
 export default function Hero() {
   const sceneRef = useRef(null)
@@ -46,10 +70,13 @@ export default function Hero() {
           </div>
           <div className="hero-caption">
             <div className="hero-links">
-              <p>Full-stack developer</p>
-              <a href="https://github.com/kyiithelord" target="_blank" rel="noopener noreferrer">
-                GitHub <span className="arrow" aria-hidden="true">↗</span>
-              </a>
+              <YangonClock />
+              <nav className="hero-links-nav" aria-label="External links">
+                <a href="#demos">Demos</a>
+                <a href="https://github.com/kyiithelord" target="_blank" rel="noopener noreferrer">
+                  GitHub <span className="arrow" aria-hidden="true">↗</span>
+                </a>
+              </nav>
             </div>
             <p className="hero-summary">I build web apps, Odoo integrations, and 3D tools.</p>
             <div className="hero-actions">
@@ -88,7 +115,7 @@ export default function Hero() {
         <div className="shell">
           <div className="hero-note-copy">
             <h2 id="approach-title">I build apps people can <strong>put to work.</strong></h2>
-            <p>From a 3D learning app that opens up the inside of a car engine to integrations that send business updates where teams already work.</p>
+            <p>From a typing practice site to integrations that send business updates where teams already work.</p>
             <Button href="#work" arrow="↓">Selected work</Button>
           </div>
         </div>

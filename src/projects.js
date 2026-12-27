@@ -7,7 +7,6 @@ export const projects = [
     stack: ['React', 'TypeScript', 'React Three Fiber'],
     image: './img/mechlab-preview.webp',
     imageAlt: 'MechLab’s interactive X-ray view of a four-cylinder engine',
-    video: './video/mechlab-demo.mp4',
     demo: 'https://mechlab-two.vercel.app/',
     source: 'https://github.com/kyiithelord/mechlab',
   },
@@ -109,6 +108,6 @@ export const projects = [
   },
 ]
 
-const featuredIds = ['typencil', 'mechlab', 'telegram-odoo']
+const featuredIds = ['typencil', 'telegram-odoo']
 
 export const featuredProjects = featuredIds.map((id) => projects.find((project) => project.id === id))
