@@ -11,7 +11,7 @@ export default function About() {
     <section id="about" className="section about" aria-labelledby="about-title" tabIndex={-1}>
       {/* Leon Lin demos-head pattern: huge title left, copy + black pill button right, bottom-aligned */}
       <div className="shell about-head">
-        <h2 id="about-title" className="about-title">Demos<span>.</span></h2>
+        <h2 id="about-title" className="about-title"><span className="section-number section-number--block" aria-hidden="true">03</span>Demos<span>.</span></h2>
         <div className="about-copy">
           <Button href="#demos" newTab>Visit my Demos</Button>
         </div>
@@ -32,7 +32,7 @@ export default function About() {
                     tabIndex={hidden ? -1 : undefined}
                     aria-label={hidden ? undefined : `${project.title} live demo`}
                   >
-                    <img src={project.image} alt="" loading="lazy" decoding="async" />
+                    <img src={project.image} alt="" loading="eager" decoding="async" />
                   </a>
                 </li>
               ))}

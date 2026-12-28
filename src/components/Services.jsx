@@ -19,7 +19,7 @@ export default function Services() {
   return (
     <section id="services" className="shell services section" aria-labelledby="services-title" tabIndex={-1}>
       <div className="section-heading">
-        <h2 id="services-title">What I build<span>.</span></h2>
+        <h2 id="services-title"><span className="section-number" aria-hidden="true">02</span>What I build<span>.</span></h2>
       </div>
       <div className="service-grid">
         {services.map((service) => <ServiceCard key={service.title} {...service} />)}

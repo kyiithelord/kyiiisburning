@@ -17,7 +17,7 @@ export default function Skills() {
   return (
     <section id="skills" className="shell section skills" aria-labelledby="skills-title" tabIndex={-1}>
       <div className="section-heading">
-        <h2 id="skills-title">Technical skills<span>.</span></h2>
+        <h2 id="skills-title"><span className="section-number" aria-hidden="true">04</span>Technical skills<span>.</span></h2>
       </div>
       <div className="skill-groups">
         {groups.map(({ label, skills }) => (
