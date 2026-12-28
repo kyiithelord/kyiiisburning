@@ -37,7 +37,7 @@ export default function Contact() {
     <section id="contact" className="contact section" aria-labelledby="contact-title" tabIndex={-1}>
       <div className="shell contact-layout">
         <div className="contact-copy">
-          <h2 id="contact-title">Let’s talk<span>.</span></h2>
+          <h2 id="contact-title"><span className="section-number section-number--block" aria-hidden="true">06</span>Let’s talk<span>.</span></h2>
           <p>Tell me what you’re building and where you could use a hand.</p>
           <div className="social-links">
             <a href="https://github.com/kyiithelord" target="_blank" rel="noopener noreferrer">GitHub <span className="arrow" aria-hidden="true">↗</span></a>
@@ -70,6 +70,9 @@ export default function Contact() {
             {status === 'unavailable' && <p>The form is currently unavailable. You can reach me on LinkedIn.</p>}
           </div>
         </form>
+      </div>
+      <div className="shell">
+        <a className="contact-email" href="mailto:thetzinkyaw9727@gmail.com">thetzinkyaw9727@gmail.com</a>
       </div>
     </section>
   )

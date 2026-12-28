@@ -21,7 +21,7 @@ function YangonClock() {
 
   return (
     <p className="hero-clock" aria-label="Current time in Yangon, Myanmar">
-      <span aria-hidden="true">Yangon</span>
+      <span className="hero-clock-place" aria-hidden="true"><i className="hero-available-dot" />Yangon</span>
       <time dateTime={now.toISOString()}>{yangonTime.format(now)}</time>
     </p>
   )
@@ -53,10 +53,25 @@ export default function Hero() {
     window.addEventListener('resize', requestUpdate)
     motion.addEventListener('change', requestUpdate)
 
+    /* Gentle pointer tilt on the artwork (Leon-style), fine pointers only */
+    const finePointer = window.matchMedia('(pointer: fine)')
+
+    function onPointerMove(event) {
+      if (motion.matches || !finePointer.matches) return
+      const rect = scene.getBoundingClientRect()
+      const x = (event.clientX - rect.left) / rect.width - 0.5
+      const y = (event.clientY - rect.top) / rect.height - 0.5
+      scene.style.setProperty('--tilt-x', `${(x * 4).toFixed(2)}deg`)
+      scene.style.setProperty('--tilt-y', `${(-y * 3).toFixed(2)}deg`)
+    }
+
+    scene.addEventListener('pointermove', onPointerMove, { passive: true })
+
     return () => {
       window.removeEventListener('scroll', requestUpdate)
       window.removeEventListener('resize', requestUpdate)
       motion.removeEventListener('change', requestUpdate)
+      scene.removeEventListener('pointermove', onPointerMove)
       window.cancelAnimationFrame(frame)
     }
   }, [])
@@ -72,6 +87,14 @@ export default function Hero() {
             <div className="hero-links">
               <YangonClock />
               <nav className="hero-links-nav" aria-label="External links">
+                <button
+                  type="button"
+                  className="hero-kbd"
+                  onClick={() => window.dispatchEvent(new CustomEvent('open-command-palette'))}
+                  aria-label="Open command palette (Control or Command K)"
+                >
+                  <kbd>⌘K</kbd>
+                </button>
                 <a href="#demos">Demos</a>
                 <a href="https://github.com/kyiithelord" target="_blank" rel="noopener noreferrer">
                   GitHub <span className="arrow" aria-hidden="true">↗</span>

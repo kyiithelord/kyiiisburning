@@ -15,6 +15,11 @@ function BackToTop() {
 
   function scrollToTop() {
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    /* Lenis overrides native smooth scrolling, so drive it through Lenis when present */
+    if (!reduceMotion && window.lenis) {
+      window.lenis.scrollTo(0, { duration: 1.2 })
+      return
+    }
     window.scrollTo({ top: 0, behavior: reduceMotion ? 'instant' : 'smooth' })
   }
 

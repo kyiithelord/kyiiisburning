@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import Button from './Button'
 import CaseVideo from './CaseVideo'
 import ProjectCard from './ProjectCard'
@@ -12,6 +12,57 @@ export default function Work() {
   const dialogRef = useRef(null)
   const visibleProjects = filter === filters[0] ? projects : projects.filter(({ category }) => category === filter)
   const preview = selection?.project
+  const [stars, setStars] = useState({})
+
+  /* GitHub star counts for the index rows (Leon-style OSS index), fetched
+     only once the index scrolls into view. Failures are silent — rows
+     simply render without a count. */
+  useEffect(() => {
+    let cancelled = false
+    const targets = projects.filter((project) => project.source?.startsWith('https://github.com/'))
+
+    function loadStars() {
+      Promise.allSettled(
+        targets.map(async (project) => {
+          const repo = project.source.replace('https://github.com/', '').split('/').slice(0, 2).join('/')
+          const response = await fetch(`https://api.github.com/repos/${repo}`, {
+            headers: { Accept: 'application/vnd.github+json' },
+          })
+          if (!response.ok) throw new Error(repo)
+          const data = await response.json()
+          return [project.id, data.stargazers_count]
+        }),
+      ).then((results) => {
+        if (cancelled) return
+        const counts = {}
+        for (const result of results) {
+          if (result.status === 'fulfilled') counts[result.value[0]] = result.value[1]
+        }
+        setStars(counts)
+      })
+    }
+
+    const indexSection = document.querySelector('.project-index')
+    if (!indexSection || !('IntersectionObserver' in window)) {
+      loadStars()
+      return () => {
+        cancelled = true
+      }
+    }
+
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        loadStars()
+        observer.disconnect()
+      }
+    }, { rootMargin: '240px' })
+    observer.observe(indexSection)
+
+    return () => {
+      cancelled = true
+      observer.disconnect()
+    }
+  }, [])
 
   useLayoutEffect(() => {
     const dialog = dialogRef.current
@@ -30,7 +81,7 @@ export default function Work() {
   return (
     <section id="work" className="work" aria-labelledby="work-title" tabIndex={-1}>
       <div className="shell work-heading">
-        <h2 id="work-title" className="kicker">Selected work</h2>
+        <h2 id="work-title" className="kicker"><span className="section-number" aria-hidden="true">01</span>Selected work</h2>
         <a href="#project-index" className="text-link">Project index <span className="arrow" aria-hidden="true">↓</span></a>
       </div>
 
@@ -156,7 +207,7 @@ export default function Work() {
           <p className="sr-only" role="status">{visibleProjects.length} projects shown</p>
           <ul className="project-list">
             {visibleProjects.map((project) => (
-              <li key={project.id}><ProjectCard project={project} onPreview={(event) => openPreview(project, event)} /></li>
+              <li key={project.id}><ProjectCard project={project} stars={stars[project.id]} onPreview={(event) => openPreview(project, event)} /></li>
             ))}
           </ul>
         </div>
