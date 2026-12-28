@@ -82,17 +82,33 @@ export default function GitHubBar() {
       if (t < 1) raf = requestAnimationFrame(tick)
     }
     raf = requestAnimationFrame(tick)
-    return () => cancelAnimationFrame(raf)
+    /* Safety net: if rAF is throttled (background tab), land on the final values */
+    const fallback = window.setTimeout(() => setDisplay({ stars: stats.stars, repos: stats.repos }), 1400)
+    return () => {
+      cancelAnimationFrame(raf)
+      window.clearTimeout(fallback)
+    }
   }, [stats])
 
   async function copyProfile() {
     try {
       await navigator.clipboard.writeText(PROFILE_URL)
-      setCopied(true)
-      window.setTimeout(() => setCopied(false), 1600)
     } catch {
-      void 0
+      const ta = document.createElement('textarea')
+      ta.value = PROFILE_URL
+      ta.style.position = 'fixed'
+      ta.style.opacity = '0'
+      document.body.appendChild(ta)
+      ta.select()
+      try {
+        document.execCommand('copy')
+      } catch {
+        void 0
+      }
+      ta.remove()
     }
+    setCopied(true)
+    window.setTimeout(() => setCopied(false), 1600)
   }
 
   if (!stats) return null
@@ -131,11 +147,11 @@ export default function GitHubBar() {
               )}
             </button>
           </span>
-          <a className="github-text-link" href="https://github.com/kyiithelord?tab=repositories" target="_blank" rel="noopener noreferrer">
-            All repositories <span className="arrow" aria-hidden="true">↗</span>
+          <a className="github-text-link" href="https://lesson-relay-kyiithelords-projects.vercel.app/" target="_blank" rel="noopener noreferrer">
+            lessonrely.app <span className="arrow" aria-hidden="true">↗</span>
           </a>
-          <a className="github-text-link" href="#demos">
-            Demos <span className="arrow" aria-hidden="true">↗</span>
+          <a className="github-text-link" href="https://github.com/kyiithelord/LessonRelay">
+            Repository <span className="arrow" aria-hidden="true">↗</span>
           </a>
         </div>
       </div>
